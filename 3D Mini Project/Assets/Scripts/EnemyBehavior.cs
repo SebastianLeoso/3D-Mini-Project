@@ -11,7 +11,7 @@ public class EnemyBehavior : MonoBehaviour
     public Transform firePoint;
     public Transform playerAimTarget;
     public LayerMask shootables;
-    public float maxRange = 40f;
+    public float maxRange = 10f;
     public float enemyDamage = 4f;
     public float fireInterval = 1.2f;
     public float turnSpeed = 8f;
@@ -26,14 +26,14 @@ public class EnemyBehavior : MonoBehaviour
         playerStats = player.GetComponent<PlayerStats>();
     }
 
-    // Update is called once per frame
+    // In this update the health is checked. A coroutineCheck is put in place to make sure coroutine calls don't start while one is currently in progress. It constantly checks the distance between enemy and player. If player is within range it moves the enemy towards the player.
     void Update()
     {
         if (health <= 0)
         {
             Destroy(gameObject);
         }
-        transform.position = Vector3.MoveTowards(transform.position, randomMov, speed * Time.deltaTime);
+        
 
         if (coRoutineCheck == null) 
         {
@@ -48,7 +48,10 @@ public class EnemyBehavior : MonoBehaviour
         if (distance > maxRange) return;
 
         Vector3 direction = toTarget.normalized;
+        if (distance < maxRange) {
+            transform.position = Vector3.MoveTowards(transform.position, randomMov, speed * Time.deltaTime);
         RotateToward(direction);
+        }
 
         if (Time.time >= bulletCooldown)
         {
@@ -67,6 +70,7 @@ public class EnemyBehavior : MonoBehaviour
         }
     }
 
+    //A shooting method using raycasts.
     void Shoot(Vector3 direction)
 {
 

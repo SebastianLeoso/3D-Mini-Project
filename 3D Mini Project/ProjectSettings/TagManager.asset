@@ -5,6 +5,10 @@ TagManager:
   serializedVersion: 3
   tags:
   - Walls
+  - Puzzle Door
+  - Door
+  - Medkit
+  - Key
   layers:
   - Default
   - TransparentFX
